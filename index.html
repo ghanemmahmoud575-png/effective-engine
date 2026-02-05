@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1976d2">
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js")
+        .then(reg => console.log("Service Worker registered"))
+        .catch(err => console.log("Service Worker failed", err));
+    });
+  }
+</script>
+</head>
+<body>
+
+<header id="header">Business Manager</header>
+
+<!-- SELECT BUSINESS -->
+<div id="selectType" class="page active">
+  <button class="lib" onclick="selectBusiness('library')"> Library</button>
+  <button class="market" onclick="selectBusiness('market')"> Mini Market</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+  <button onclick="openPage('products')">Products</button>
+  <button onclick="openPage('purchase')">Purchases</button>
+  <button onclick="openPage('sale')">Sales</button>
+  <button onclick="openPage('inventory')">Inventory</button>
+  <button onclick="openPage('cashbox')">Cashbox</button>
+  <button onclick="openPage('reports')">Reports</button>
+  <button onclick="openPage('alerts')">Alerts</button>
+  <button class="back" onclick="backToSelect()">Change Business</button>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="page">
+  <h2>Products</h2>
+  <input id="pn" placeholder="Product Name">
+  <input id="pc" type="number" placeholder="Cost Price">
+  <input id="ps" type="number" placeholder="Sell Price">
+  <button onclick="addProduct()">Add Product</button>
+  <ul id="plist"></ul>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- PURCHASE -->
+<div id="purchase" class="page">
+  <h2>Purchase</h2>
+  <select id="pp"></select>
+  <input id="pq" type="number" placeholder="Quantity">
+  <button onclick="addPurchase()">Save Purchase</button>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- SALE -->
+<div id="sale" class="page">
+  <h2>Sale</h2>
+  <select id="sp"></select>
+  <input id="sq" type="number" placeholder="Quantity">
+  <button onclick="addSale()">Save Sale</button>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- INVENTORY -->
+<div id="inventory" class="page">
+  <h2>Inventory</h2>
+  <ul id="ilist"></ul>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- CASHBOX -->
+<div id="cashbox" class="page">
+  <h2>Cashbox</h2>
+
+  <input id="expenseAmount" type="number" placeholder="Expense Amount">
+  <input id="expenseNote" placeholder="Expense Description">
+  <button onclick="addExpense()">Add Expense</button>
+
+  <input id="extraAmount" type="number" placeholder="Extra Income Amount">
+  <input id="extraNote" placeholder="Extra Income Description">
+  <button onclick="addExtra()">Add Extra Income</button>
+
+  <p id="cashTotal"></p>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- REPORTS -->
+<div id="reports" class="page">
+  <h2>Reports</h2>
+  <div id="reportData"></div>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- ALERTS -->
+<div id="alerts" class="page">
+  <h2>Urgent Orders</h2>
+  <ul id="alist"></ul>
+  <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

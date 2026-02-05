@@ -1,0 +1,74 @@
+:root {
+  --main:#1976d2;
+  --bg:#f2f4f7;
+}
+
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:var(--bg);
+}
+
+header {
+  background:var(--main);
+  color:white;
+  text-align:center;
+  padding:16px;
+  font-size:20px;
+}
+
+.page { display:none; padding:15px; }
+.page.active { display:block; }
+
+button {
+  width:100%;
+  padding:15px;
+  margin:8px 0;
+  font-size:16px;
+  border:none;
+  border-radius:14px;
+  background:var(--main);
+  color:white;
+}
+
+button.back {
+  background:#555;
+}
+
+button.lib {
+  background:#1976d2;
+}
+
+button.market {
+  background:#2e7d32;
+}
+
+input, select {
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  box-sizing: border-box;
+}
+
+ul { list-style:none; padding:0; }
+
+li {
+  background:white;
+  padding:10px;
+  margin:6px 0;
+  border-radius:10px;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li button {
+  width:auto;
+  padding:4px 8px;
+  margin:0;
+  font-size:14px;
+  border-radius:8px;
+  background:red;
+}

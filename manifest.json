@@ -1,0 +1,12 @@
+{
+  "name": "MIMALI",
+  "short_name": "MIMALI",
+  "description": "Manage your library or mini market offline: products, purchases, sales, inventory, cashbox, reports, and alerts.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f4f7",
+  "theme_color": "#1976d2",
+  "icons": [
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
